@@ -1,0 +1,539 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ONE DEV HUB | Your Solution, One Platform</title>
+
+  <style>
+    /* =========================
+       RESET
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #030616;
+      color: white;
+      overflow: hidden;
+    }
+
+
+    /* =========================
+       MAIN PAGE
+    ========================= */
+
+    .odh-page {
+      width: 100%;
+      height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      position: relative;
+
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          rgba(20, 70, 180, 0.25),
+          transparent 35%
+        ),
+        linear-gradient(
+          135deg,
+          #020510,
+          #07112d,
+          #020510
+        );
+    }
+
+
+    /* =========================
+       BACKGROUND GLOW
+    ========================= */
+
+    .odh-glow {
+      position: absolute;
+
+      width: 500px;
+      height: 500px;
+
+      background: #1769ff;
+
+      border-radius: 50%;
+
+      filter: blur(180px);
+
+      opacity: 0.15;
+
+      animation: glowMove 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowMove {
+      from {
+        transform: scale(0.9);
+        opacity: 0.12;
+      }
+
+      to {
+        transform: scale(1.1);
+        opacity: 0.2;
+      }
+    }
+
+
+    /* =========================
+       LAPTOP
+    ========================= */
+
+    .odh-laptop {
+      width: 900px;
+
+      position: relative;
+
+      z-index: 2;
+    }
+
+
+    /* =========================
+       LAPTOP SCREEN
+    ========================= */
+
+    .odh-screen {
+      width: 100%;
+      height: 540px;
+
+      padding: 10px;
+
+      border-radius: 22px 22px 12px 12px;
+
+      background: #111a32;
+
+      box-shadow:
+        0 0 0 2px #253354,
+        0 25px 70px rgba(0, 0, 0, 0.75),
+        0 0 60px rgba(20, 90, 255, 0.2);
+
+      position: relative;
+    }
+
+
+    /* Camera */
+
+    .odh-camera {
+      position: absolute;
+
+      width: 6px;
+      height: 6px;
+
+      background: #030711;
+
+      border-radius: 50%;
+
+      top: 5px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      z-index: 10;
+    }
+
+
+    /* =========================
+       SCREEN CONTENT
+    ========================= */
+
+    .odh-screen-content {
+      width: 100%;
+      height: 100%;
+
+      border-radius: 15px;
+
+      display: flex;
+      flex-direction: column;
+
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+
+      position: relative;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 50% 45%,
+          rgba(29, 78, 216, 0.3),
+          transparent 35%
+        ),
+        linear-gradient(
+          145deg,
+          #050a1d,
+          #0a1538,
+          #030716
+        );
+    }
+
+
+    /* Screen grid */
+
+    .odh-screen-content::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background-image:
+        linear-gradient(
+          rgba(100, 150, 255, 0.04) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(100, 150, 255, 0.04) 1px,
+          transparent 1px
+        );
+
+      background-size: 40px 40px;
+
+      mask-image: radial-gradient(
+        circle,
+        black 20%,
+        transparent 75%
+      );
+    }
+
+
+    /* =========================
+       LOGO
+    ========================= */
+
+    .odh-logo-circle {
+      width: 120px;
+      height: 120px;
+
+      border-radius: 50%;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      position: relative;
+
+      background:
+        linear-gradient(
+          145deg,
+          #10275b,
+          #050d27
+        );
+
+      border: 2px solid #4285ff;
+
+      box-shadow:
+        0 0 15px rgba(50, 120, 255, 0.8),
+        0 0 40px rgba(30, 100, 255, 0.45),
+        inset 0 0 25px rgba(40, 110, 255, 0.3);
+
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+
+
+    .odh-logo-circle::before {
+      content: "";
+
+      position: absolute;
+
+      inset: -8px;
+
+      border-radius: 50%;
+
+      border: 1px solid rgba(75, 140, 255, 0.3);
+    }
+
+
+    .odh-logo-circle span {
+      font-size: 72px;
+
+      font-weight: 900;
+
+      color: white;
+
+      line-height: 1;
+
+      text-shadow:
+        0 0 10px #4387ff,
+        0 0 30px #1769ff;
+    }
+
+
+    @keyframes logoPulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+
+    /* =========================
+       TITLE
+    ========================= */
+
+    .odh-title {
+      margin-top: 32px;
+
+      font-size: 46px;
+
+      font-weight: 800;
+
+      letter-spacing: 8px;
+
+      color: #ffffff;
+
+      position: relative;
+
+      text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.15),
+        0 0 30px rgba(45, 115, 255, 0.3);
+    }
+
+
+    /* =========================
+       SUBTITLE
+    ========================= */
+
+    .odh-subtitle {
+      margin-top: 15px;
+
+      font-size: 15px;
+
+      font-weight: 500;
+
+      letter-spacing: 6px;
+
+      color: #91a8d4;
+
+      position: relative;
+    }
+
+
+    /* =========================
+       SMALL BLUE LINE
+    ========================= */
+
+    .odh-line {
+      width: 80px;
+      height: 2px;
+
+      margin-top: 25px;
+
+      background: #4285ff;
+
+      box-shadow:
+        0 0 10px #4285ff,
+        0 0 20px #1769ff;
+
+      position: relative;
+    }
+
+
+    /* =========================
+       LAPTOP BASE
+    ========================= */
+
+    .odh-laptop-base {
+      width: 103%;
+
+      height: 25px;
+
+      position: relative;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      background:
+        linear-gradient(
+          to bottom,
+          #657596,
+          #263451 50%,
+          #101a30
+        );
+
+      border-radius: 0 0 18px 18px;
+
+      box-shadow:
+        0 15px 25px rgba(0, 0, 0, 0.6);
+    }
+
+
+    /* Trackpad */
+
+    .odh-laptop-base::after {
+      content: "";
+
+      position: absolute;
+
+      width: 180px;
+      height: 5px;
+
+      left: 50%;
+      top: 7px;
+
+      transform: translateX(-50%);
+
+      border-radius: 10px;
+
+      background: #17223a;
+    }
+
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 1000px) {
+
+      .odh-laptop {
+        width: 90vw;
+      }
+
+      .odh-screen {
+        height: 54vw;
+        max-height: 540px;
+      }
+
+      .odh-title {
+        font-size: 5vw;
+        letter-spacing: 5px;
+      }
+
+      .odh-subtitle {
+        font-size: 1.7vw;
+        letter-spacing: 3px;
+      }
+
+      .odh-logo-circle {
+        width: 12vw;
+        height: 12vw;
+        min-width: 80px;
+        min-height: 80px;
+      }
+
+      .odh-logo-circle span {
+        font-size: 7vw;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+
+      .odh-screen {
+        border-radius: 14px;
+        padding: 6px;
+      }
+
+      .odh-title {
+        margin-top: 20px;
+
+        font-size: 7vw;
+
+        letter-spacing: 3px;
+      }
+
+      .odh-subtitle {
+        font-size: 2.5vw;
+
+        letter-spacing: 2px;
+      }
+
+      .odh-line {
+        margin-top: 15px;
+      }
+
+      .odh-laptop-base {
+        height: 15px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <main class="odh-page">
+
+    <!-- Background Glow -->
+    <div class="odh-glow"></div>
+
+
+    <!-- Laptop -->
+    <div class="odh-laptop">
+
+      <!-- Screen -->
+      <div class="odh-screen">
+
+        <!-- Camera -->
+        <div class="odh-camera"></div>
+
+
+        <!-- Screen Content -->
+        <div class="odh-screen-content">
+
+          <!-- ODH Logo -->
+          <div class="odh-logo-circle">
+            <span>O</span>
+          </div>
+
+
+          <!-- Company Name -->
+          <div class="odh-title">
+            ONE DEV HUB
+          </div>
+
+
+          <!-- Tagline -->
+          <div class="odh-subtitle">
+            YOUR SOLUTION, ONE PLATFORM
+          </div>
+
+
+          <!-- Decorative Line -->
+          <div class="odh-line"></div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Laptop Base -->
+      <div class="odh-laptop-base"></div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
+```
